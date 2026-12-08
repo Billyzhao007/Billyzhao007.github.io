@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A research note by Yinqi Zhao on auditing LLM benchmark scorers: replaying 9,380 published InfiniteBench predictions under two scoring rules."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>When the scoring rule changes the result · Yinqi Zhao</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="index.html">Yinqi Zhao</a>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#research">Research</a>
+            <a href="index.html#notes" aria-current="true">Notes</a>
+            <a href="cv.html">CV</a>
+          </nav>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Dark theme"
+            aria-pressed="false"
+            hidden
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="article">
+      <div class="article-head">
+        <a class="back-link" href="index.html#notes"
+          ><span class="arrow" aria-hidden="true">←</span> All notes</a
+        >
+        <h1>When the scoring rule changes the result</h1>
+        <p class="article-deck">
+          Replaying 9,380 published benchmark predictions under two scoring
+          rules, and what a maintainer review added to the question.
+        </p>
+        <div class="byline label">
+          <span>Yinqi (Billy) Zhao</span>
+          <time datetime="2026-11">November 2026</time>
+          <span>Independent research</span>
+        </div>
+      </div>
+
+      <div class="article-layout">
+        <div class="prose">
+          <h2 id="question">A score has two parts</h2>
+          <p>
+            A benchmark score is produced by a model and by a scoring rule. When
+            an evaluation framework re-implements a benchmark, the model outputs
+            get most of the attention, but the scorer decides which outputs
+            count. If the framework’s scorer differs from the benchmark’s own,
+            its numbers are not comparable with the published ones — and the
+            difference looks exactly like a difference in model ability.
+          </p>
+          <p>
+            I examined this for the InfiniteBench long-context benchmark as
+            implemented in Inspect Evals, comparing each task’s scorer with the
+            official InfiniteBench scoring code.
+          </p>
+
+          <h2 id="method">Hold the outputs fixed</h2>
+          <p>
+            InfiniteBench publishes the raw predictions of seven systems. I
+            scored those exact files twice — once with the Inspect Evals rule
+            and once with the official rule — and compared verdicts sample by
+            sample. No model was rerun, so any change in the score comes from
+            the scorer alone.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption>
+                Published predictions replayed under both rules
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Predictions</th>
+                  <th scope="col">Disagreements</th>
+                  <th scope="col">Direction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Number String</th>
+                  <td>4,130</td>
+                  <td>27</td>
+                  <td>Inspect rule looser: 27 extra acceptances</td>
+                </tr>
+                <tr>
+                  <th scope="row">Math.Find</th>
+                  <td>2,450</td>
+                  <td>167</td>
+                  <td>Inspect rule stricter: 167 correct answers missed</td>
+                </tr>
+                <tr>
+                  <th scope="row">Code.Run</th>
+                  <td>2,800</td>
+                  <td>54</td>
+                  <td>Both: 52 missed, 2 extra acceptances</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="loose">Too loose: the right digits in the wrong answer</h2>
+          <p>
+            The retrieval tasks used substring matching. The official PassKey
+            and Number String scorers instead take the first integer in the
+            prediction and require it to equal the target. A substring match
+            therefore accepts an answer that commits to a wrong number first.
+            Across the Number String files, this added up to 2.542 percentage
+            points to one system’s score.
+          </p>
+
+          <div
+            id="scoring-demo"
+            class="demo"
+            role="group"
+            aria-labelledby="demo-title"
+          >
+            <div class="demo-head">
+              <h3 id="demo-title">Same answer, different verdict.</h3>
+              <span class="label">Try it</span>
+            </div>
+            <div class="target">
+              <span class="label">Expected answer</span><code>71432</code>
+            </div>
+            <label class="label" for="prediction">Model prediction</label>
+            <textarea id="prediction" rows="2" spellcheck="false">
+99999 then 71432</textarea>
+            <div class="chips" role="group" aria-label="Example predictions">
+              <button
+                type="button"
+                data-example="wrong-first"
+                aria-pressed="true"
+              >
+                Wrong number first</button
+              ><button
+                type="button"
+                data-example="embedded"
+                aria-pressed="false"
+              >
+                Extra digit</button
+              ><button
+                type="button"
+                data-example="correct"
+                aria-pressed="false"
+              >
+                Correct answer
+              </button>
+            </div>
+            <div class="verdicts" aria-live="polite" aria-atomic="true">
+              <div class="verdict">
+                <span class="verdict-rule">Substring match</span>
+                <p class="verdict-trace" id="substring-trace">
+                  99999 then <mark>71432</mark>
+                </p>
+                <strong class="verdict-result" id="substring-result"
+                  >Accept</strong
+                >
+              </div>
+              <div class="verdict">
+                <span class="verdict-rule">First-integer match</span>
+                <p class="verdict-trace" id="integer-trace">
+                  <mark>99999</mark> then 71432
+                </p>
+                <strong class="verdict-result rejected" id="integer-result"
+                  >Reject</strong
+                >
+              </div>
+            </div>
+            <p class="demo-conclusion" id="demo-conclusion">
+              The prediction is unchanged. Only the scoring rule differs.
+            </p>
+            <noscript
+              ><p class="scope-note">
+                The shown example contains the target digits but starts with a
+                different integer. Enable JavaScript to edit it.
+              </p></noscript
+            >
+          </div>
+          <p class="demo-note">
+            Highlighted text is what each rule inspects. The example runs in
+            your browser; it does not call a model or run ScorerDiff.
+          </p>
+
+          <h2 id="strict">Too strict: a correct number with an explanation</h2>
+          <p>
+            Math.Find used whole-completion exact match, so
+            <em>“The largest number in the list is: 91”</em> was marked wrong
+            for the target 91. The official rule extracts the first number and
+            compares it numerically. Six of the seven published result sets were
+            undercounted, by as much as 19.429 percentage points.
+          </p>
+          <p>
+            The error is not uniform, so it also changes the comparison between
+            systems. Under the Inspect rule, Claude 2 ranks third of seven and
+            YaRN-Mistral ties for last; under the official rule, they rank
+            second and fourth. A leaderboard built on one rule tells a different
+            story from one built on the other, with identical outputs.
+          </p>
+
+          <h2 id="both">Both at once, and a better question</h2>
+          <p>
+            Code.Run used a template regex — the answer had to follow “The
+            return value is:” — while the official rule parses the last token as
+            an integer. On the published files the rules disagreed on 54
+            predictions in both directions.
+          </p>
+          <p>
+            The maintainers’ review of this report is the most useful part of
+            the project. One maintainer replayed the files independently,
+            confirmed the counts, and traced the causes: 33 of the 52 missed
+            answers were correct responses whose sentence-ending period (“4.”)
+            was captured by the regex. Another showed that the “official” setup
+            was not one configuration: the paper, the released code, and the
+            published outputs used different Code.Run instructions, while a
+            single scorer was applied to all of them. Their recommendation was
+            to keep a scorer that matches the instruction Inspect actually gives
+            the model, fix its parsing, and report the official rule alongside
+            it for comparison with the paper.
+          </p>
+          <p>
+            I had treated “faithful to the benchmark” as the reference point.
+            The review showed that fidelity is underspecified when the prompt
+            and the scorer change together. A scorer is only correct relative to
+            the instruction the model received, and reporting more than one
+            scorer makes that dependence visible instead of hiding it in a
+            single number.
+          </p>
+
+          <h2 id="tool">Making the comparison repeatable</h2>
+          <p>
+            To make this kind of check routine, I built
+            <a href="https://github.com/Billyzhao007/scorerdiff">ScorerDiff</a>,
+            a deterministic Python CLI. Given fixed predictions and two scorers,
+            it reports sample-level differences, aggregate deltas, and a hash of
+            its inputs, so each comparison is tied to the exact files it used.
+          </p>
+
+          <h2 id="limits">What this does not show</h2>
+          <p>
+            These are differences in scoring fixed outputs. They say nothing
+            about model ability, and they are not results from rerunning the
+            benchmark through Inspect. The published predictions came from the
+            original prompts, which differ from Inspect’s, so the size of each
+            effect in a real Inspect run may differ.
+          </p>
+
+          <h2 id="next">Questions I would test next</h2>
+          <ul>
+            <li>
+              How sensitive are benchmark rankings to reasonable scorer choices,
+              and should leaderboards report that sensitivity?
+            </li>
+            <li>
+              Can scorer disagreements be detected from a small sample of
+              outputs, before a full evaluation run?
+            </li>
+            <li>
+              When the prompt and the scorer are designed together, what is the
+              right unit to call “the benchmark”?
+            </li>
+          </ul>
+          <p class="scope-note">
+            Sources: public issue reports
+            <a
+              href="https://github.com/UKGovernmentBEIS/inspect_evals/issues/2338"
+              >#2338</a
+            >
+            (retrieval),
+            <a
+              href="https://github.com/UKGovernmentBEIS/inspect_evals/issues/2343"
+              >#2343</a
+            >
+            (Math.Find), and
+            <a
+              href="https://github.com/UKGovernmentBEIS/inspect_evals/issues/2379"
+              >#2379</a
+            >
+            (Code.Run), including the maintainers’ replay and analysis in #2379.
+            Rankings above are computed from the per-system table in #2343. The
+            merged Code.Run fix (PR #2429) and the proposed retrieval fix (PR
+            #2341) are other contributors’ work; #2338 and #2343 remain open.
+          </p>
+          <p class="article-end">
+            Comments and questions are welcome at
+            <a href="mailto:billy25@uw.edu">billy25@uw.edu</a>. See also
+            <a href="index.html#research">all research</a>.
+          </p>
+        </div>
+
+        <nav class="toc" aria-label="On this page">
+          <p class="label">On this page</p>
+          <ol>
+            <li><a href="#question">A score has two parts</a></li>
+            <li><a href="#method">Hold the outputs fixed</a></li>
+            <li><a href="#loose">Too loose</a></li>
+            <li><a href="#strict">Too strict</a></li>
+            <li><a href="#both">Both, and a better question</a></li>
+            <li><a href="#tool">ScorerDiff</a></li>
+            <li><a href="#limits">Limits</a></li>
+            <li><a href="#next">Next questions</a></li>
+          </ol>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>© 2026 Yinqi (Billy) Zhao · Last updated December 2026</span>
+        <nav aria-label="Footer">
+          <a href="mailto:billy25@uw.edu">Email</a
+          ><a href="https://github.com/Billyzhao007">GitHub</a
+          ><a href="https://www.linkedin.com/in/yinqi-zhao/">LinkedIn</a>
+          <a href="cv.html">CV</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

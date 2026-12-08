@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Curriculum vitae of Yinqi (Billy) Zhao: education, research experience, industry experience, teaching, and service."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>CV · Yinqi (Billy) Zhao</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/newsreader.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="index.html">Yinqi Zhao</a>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#research">Research</a>
+            <a href="index.html#notes">Notes</a>
+            <a href="cv.html" aria-current="page">CV</a>
+          </nav>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Dark theme"
+            aria-pressed="false"
+            hidden
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="cv">
+      <div class="cv-head">
+        <h1>Yinqi (Billy) Zhao</h1>
+        <p class="label">Curriculum Vitae · Updated December 2026</p>
+        <ul class="inline-links">
+          <li>Seattle, WA</li>
+          <li><a href="mailto:billy25@uw.edu">Email</a></li>
+          <li><a href="https://github.com/Billyzhao007">GitHub</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/yinqi-zhao/">LinkedIn</a>
+          </li>
+        </ul>
+        <p class="cv-pdf">
+          <a href="Yinqi_Billy_Zhao_CV.pdf">One-page PDF</a>
+        </p>
+      </div>
+
+      <section class="cv-section" aria-labelledby="cv-education">
+        <h2 id="cv-education">Education</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              University of Washington
+              <span class="cv-where">· Seattle, WA</span>
+            </h3>
+            <time>Sep 2026 – Expected Mar 2028</time>
+          </div>
+          <p class="entry-meta">
+            M.S. in Statistics, Advanced Methods and Data Analysis (AMDA)
+          </p>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Tsinghua University <span class="cv-where">· Beijing, China</span>
+            </h3>
+            <time>Aug 2021 – Jul 2026</time>
+          </div>
+          <p class="entry-meta">
+            Dual degree in Mathematics and Applied Mathematics, and Economics
+            and Finance
+          </p>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              University of Oxford (St Antony’s College)
+              <span class="cv-where">· Oxford, UK</span>
+            </h3>
+            <time>Jul – Aug 2023</time>
+          </div>
+          <p class="entry-meta">Summer exchange in data science</p>
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-research">
+        <h2 id="cv-research">Research Experience</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Independent Research
+              <span class="cv-where">· University of Washington</span>
+            </h3>
+            <time>Aug 2026 – Present</time>
+          </div>
+
+          <div class="cv-sub">
+            <div class="cv-sub-head">
+              <h4>KV-Cache Context Management &amp; Inference Efficiency</h4>
+              <time>Nov 2026 – Present</time>
+            </div>
+            <ul>
+              <li>
+                Built a strict byte-matched KV evaluation harness (accounting
+                for quantization metadata, position indices, and residual
+                windows) across Qwen and Llama on QuALITY and LongBench;
+                preregistered H200 runs showed tuned uniform baselines match
+                per-layer allocation at 25% budget, with per-layer gains
+                emerging only at 12% (robust on Llama, heavy-tailed on Qwen).
+              </li>
+              <li>
+                Isolated cross-process KL non-determinism on H200 GPUs to cuDNN
+                SDPA (sm90 flash fprop), restoring 140/140 bitwise-identical
+                runs; profiled KV recomputation (6.6–10.1% wall-clock) and
+                stale-prefix KL drift in async agentic RL.
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-sub">
+            <div class="cv-sub-head">
+              <h4>
+                Open-Source LLM Evaluation Reliability
+                <a href="https://github.com/Billyzhao007/scorerdiff">[Code]</a>
+                <a href="scoring-audit.html">[Note]</a>
+              </h4>
+              <time>Aug – Sep 2026</time>
+            </div>
+            <ul>
+              <li>
+                Audited Inspect Evals against official InfiniteBench scorers by
+                replaying 9,380 published predictions, reporting three scoring
+                defects: up to 19.43 pp undercounting, 2.54 pp inflation, and a
+                net 50-case Code.Run delta reproduced by a maintainer and fixed
+                upstream.
+              </li>
+              <li>
+                Released ScorerDiff v0.1.0, a deterministic, dependency-free
+                Python CLI for pluggable scorer comparison with sample-level
+                diffs, aggregate deltas, input hashing, and CI across Python
+                3.11–3.13; published MASEval technical reviews.
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-sub">
+            <div class="cv-sub-head">
+              <h4>
+                ResearchHarness-Bench: Factorial Agent Evaluation
+                <a href="https://github.com/Billyzhao007/research-harness-bench"
+                  >[Code]</a
+                >
+              </h4>
+              <time>Aug – Sep 2026</time>
+            </div>
+            <ul>
+              <li>
+                Built a factorial benchmark for research agents covering
+                hypothesis branching, evidence synthesis, and contradiction
+                detection; compared harness configurations on paired held-out
+                tasks with bootstrap intervals (+0.065, 95% CI −0.023 to 0.173,
+                n = 9).
+              </li>
+              <li>
+                Hardened a rule-based grader against free passes by excluding
+                inapplicable rubric dimensions and renormalizing weights (0/8
+                adversarial probes passed); traced all weak-grounding failures
+                to contradiction-detection tasks.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Mentor, Directed Reading Program
+              <span class="cv-where">· UW Department of Statistics</span>
+            </h3>
+            <time>Oct 2026 – Present</time>
+          </div>
+          <div class="cv-sub">
+            <div class="cv-sub-head">
+              <h4>
+                Automatic Summary Metrics vs. Expert Judgments
+                (undergraduate-led project)
+              </h4>
+            </div>
+            <ul>
+              <li>
+                Built a reproducible mentor pilot analysis on SummEval (100 news
+                articles × 16 systems) comparing how ROUGE-L and BERTScore rank
+                summaries of the same article against expert ratings, using
+                paired article bootstrap intervals.
+              </li>
+              <li>
+                Found in exploratory analyses that BERTScore’s apparent
+                advantage depends on the resampling unit and the reference
+                policy, using a pinned-encoder replication with recorded model
+                revision and file checksums.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Research Intern, HCI Lab
+              <span class="cv-where">· Tsinghua University</span>
+            </h3>
+            <time>Nov 2025 – Sep 2026</time>
+          </div>
+
+          <div class="cv-sub">
+            <div class="cv-sub-head">
+              <h4>
+                Conversation-as-Experiment &amp; Branching Dialogue
+                <a href="https://github.com/Billyzhao007/branching-dialogue"
+                  >[Code]</a
+                >
+              </h4>
+              <time>Mar – Sep 2026</time>
+            </div>
+            <ul>
+              <li>
+                Built a research workbench and headless library modeling
+                multi-turn LLM dialogues as forkable DAGs with ancestor-only
+                context, isolating shared prefixes for controlled counterfactual
+                comparison across diverging branches.
+              </li>
+              <li>
+                Implemented confidence-gated binary-search diagnosis that
+                localizes the first failing turn in O(log n) judge calls,
+                achieving 12/12 exact hits on synthetic dialogues (2.5 calls on
+                average).
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-sub">
+            <div class="cv-sub-head">
+              <h4>
+                AgentCompany: Multi-Agent Intervention Benchmark
+                <a href="https://github.com/Billyzhao007/agent-company-research"
+                  >[Code]</a
+                >
+              </h4>
+              <time>Mar – Sep 2026</time>
+            </div>
+            <ul>
+              <li>
+                Extended a collaborator’s multi-agent LLM prototype into a
+                benchmark harness with 10 versioned tasks, five intervention
+                policies, and frozen per-session task snapshots for controlled
+                cross-version evaluation.
+              </li>
+              <li>
+                Built a scoring and analysis layer combining LLM-judge
+                dimensions, category-weighted rubrics, process metrics, user
+                ratings, and version-delta dashboards; replaced a placeholder
+                scheduler with critical-path scheduling.
+              </li>
+            </ul>
+          </div>
+
+          <div class="cv-sub">
+            <div class="cv-sub-head">
+              <h4>
+                Cross-Video Pose Alignment
+                <a
+                  href="https://github.com/Billyzhao007/cross-video-pose-alignment"
+                  >[Code]</a
+                >
+                <a href="fitnesscoach.html">[Note]</a>
+              </h4>
+              <time>Nov 2025 – Sep 2026</time>
+            </div>
+            <ul>
+              <li>
+                In a separate CPU experiment at sequence length 500, a learned
+                aligner reduced alignment latency from 724.6 ms for DTW to 29.3
+                ms, with 1.51% spatial error.
+              </li>
+              <li>
+                Built a standalone cross-video temporal alignment benchmark
+                comparing LSTM, TCN, and Transformer models on MediaPipe
+                features with DTW-derived targets across 172 video pairs (7-fold
+                leave-one-subset-out: 7.08 vs. 9.62 frame MAE).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-industry">
+        <h2 id="cv-industry">Industry Experience</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Machine Learning Intern
+              <span class="cv-where">· Yanfu Investments, Shanghai</span>
+            </h3>
+            <time>Jun – Aug 2024</time>
+          </div>
+          <ul>
+            <li>
+              Built an end-to-end NLP event-classification pipeline over 161K+
+              financial news articles, improving an 82-class TextCNN+RNN
+              classifier from 80% to 82% test accuracy using domain-lexicon
+              tokenization.
+            </li>
+            <li>
+              Trained binary and 4-class BERT text classifiers in PyTorch and
+              HuggingFace Transformers with mixed precision on 8× RTX 4090 GPUs;
+              migrated legacy TensorFlow 1.x training code to TF2 and
+              accelerated feature computation with cuDF/cuPy.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-teaching">
+        <h2 id="cv-teaching">Teaching &amp; Mentoring</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Directed Reading Program Mentor
+              <span class="cv-where">· University of Washington</span>
+            </h3>
+            <time>Oct 2026 – Present</time>
+          </div>
+          <p>
+            Mentor an undergraduate student on a project evaluating AI-generated
+            summaries, combining guided reading and statistical analysis to
+            explore how automated evaluation metrics align with human judgments.
+          </p>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Graduate Grader, Data Science
+              <span class="cv-where">· University of Washington</span>
+            </h3>
+            <time>Sep 2026 – Present</time>
+          </div>
+          <p class="entry-meta">
+            DATA 556: Introduction to Statistics and Probability, M.S. in Data
+            Science
+          </p>
+          <ul>
+            <li>
+              Apply instructor-defined assessment criteria to evaluate students’
+              understanding of probability and statistical reasoning,
+              identifying learning gaps and students who may need additional
+              support.
+            </li>
+            <li>
+              Collaborate with the instructor and teaching assistants to
+              maintain consistent assessment, complete grading on schedule, and
+              communicate concerns about student progress.
+            </li>
+          </ul>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              Statistics Tutor
+              <span class="cv-where">· University of Washington</span>
+            </h3>
+            <time>Sep 2026 – Present</time>
+          </div>
+          <p class="entry-meta">Statistics Tutoring and Study Center</p>
+          <ul>
+            <li>
+              Provide drop-in tutoring for undergraduate statistics and related
+              quantitative courses through in-person and virtual sessions.
+            </li>
+            <li>
+              Explain statistical concepts and guide students through
+              problem-solving, adapting explanations to different levels of
+              preparation and supporting independent reasoning.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-leadership">
+        <h2 id="cv-leadership">Leadership &amp; Service</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              President, Student Union
+              <span class="cv-where"
+                >· Department of Mathematical Sciences, Tsinghua
+                University</span
+              >
+            </h3>
+            <time>Nov 2022 – Nov 2023</time>
+          </div>
+          <p>
+            Directed department-wide student programs and introduced a
+            role-based workflow for team coordination.
+          </p>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Volunteering</h3>
+          </div>
+          <p>
+            Completed 419.5 recorded volunteer hours across 19 activities,
+            including teaching and student support.
+          </p>
+        </div>
+      </section>
+
+      <section class="cv-section" aria-labelledby="cv-skills">
+        <h2 id="cv-skills">Technical Skills</h2>
+        <p><strong>Languages:</strong> Python, C++, SQL, R, MATLAB</p>
+        <p>
+          <strong>ML &amp; Systems:</strong> PyTorch, Transformers, Multi-GPU
+          (AMP, DataParallel), Slurm (H200/4090), cuDF/cuPy, NumPy, scikit-learn
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>© 2026 Yinqi (Billy) Zhao · Last updated December 2026</span>
+        <nav aria-label="Footer">
+          <a href="mailto:billy25@uw.edu">Email</a
+          ><a href="https://github.com/Billyzhao007">GitHub</a
+          ><a href="https://www.linkedin.com/in/yinqi-zhao/">LinkedIn</a
+          ><a href="index.html">Home</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
